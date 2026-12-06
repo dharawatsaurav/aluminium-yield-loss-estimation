@@ -1,0 +1,64 @@
+Northwind Coffee: Growth or Focus?
+
+1. Introduction
+
+Northwind Coffee began as a single roastery in Pune in 2014. By 2022
+it operated forty-two cafes across five cities and sold packaged beans
+through three national grocery chains. Revenue grew at an average of
+28 percent a year, but margins fell sharply as the company expanded.
+
+The founders, Priya Rao and Daniel Mehta, faced a difficult question.
+Should they keep opening new cafes, or should they slow down and fix
+the operations they already had? This case study follows their
+decision over twelve months.
+
+2. The Market Situation
+
+India's specialty coffee market was growing quickly. Young
+professionals in large cities were willing to pay a premium for
+single-origin beans and well-made espresso drinks. At the same time,
+competition was intense: international chains, local startups and
+quick-commerce delivery apps all fought for the same customers. Rents
+in prime locations rose by almost 15 percent in two years.
+
+Dr. Anita Shah, an industry analyst, described the market as "crowded
+but far from saturated." She argued that the winners would be
+companies with strong supply chains and consistent quality, not simply
+the ones with the most outlets. Many investors agreed, e.g. by
+favouring firms with healthy unit economics over raw growth.
+
+3. Operational Challenges
+
+Northwind's rapid growth had created problems. Each new cafe took
+longer to reach break-even than the last. Staff turnover was above 40
+percent, and training was inconsistent between cities. Customers
+noticed: online ratings slipped from 4.6 to 4.1 stars in eighteen
+months. Inventory was managed with spreadsheets, and waste of milk and
+baked goods reached nearly 9 percent of food cost.
+
+The roastery itself was running at 92 percent of capacity. Any further
+expansion would require a new facility, costing an estimated 18 crore
+rupees. The finance team warned that the company could not fund both a
+new roastery and its planned twenty new cafes without raising outside
+capital.
+
+4. The Decision
+
+After weeks of debate, the founders chose a middle path. They paused
+new cafe openings for nine months, invested in a simple point-of-sale
+and inventory system, and created a central training academy. They
+also closed four of the weakest cafes. The decision was unpopular with
+some investors, who wanted faster growth.
+
+Within a year, waste fell to 4 percent, staff turnover dropped to 25
+percent, and ratings recovered to 4.5 stars. Same-store sales grew by
+11 percent. With healthier numbers, Northwind raised new funding on
+better terms and resumed expansion, this time at a pace its systems
+could support.
+
+Discussion Questions
+
+Was pausing expansion the right decision, or did Northwind risk losing
+ground to competitors? What metrics should the founders track to
+decide when to grow again? How would you balance investor pressure
+against operational reality?

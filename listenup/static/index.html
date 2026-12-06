@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ListenUp</title>
+  <meta name="theme-color" content="#5b4bff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+  <link rel="stylesheet" href="/static/app.css">
+  <script>
+    // apply saved theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem("listenup.theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brand" title="Home" aria-label="ListenUp home">
+      <span class="brand-mark" aria-hidden="true">🎧</span>
+      <span class="brand-name">ListenUp</span>
+    </button>
+    <div class="topbar-actions">
+      <button class="btn ghost hidden" id="newDocBtn" aria-label="Open another document">
+        <span aria-hidden="true">＋</span><span class="hide-sm"> New document</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ HOME ============ -->
+    <section id="homeView" class="view">
+      <div class="hero">
+        <h1>Turn documents into audiobooks</h1>
+        <p class="muted">Drop a case study, report or article and listen in a natural neural voice. Free, no account.</p>
+      </div>
+
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload a document: drop a file here or press Enter to browse">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+        <div class="dz-idle">
+          <div class="dz-icon" aria-hidden="true">📄</div>
+          <p class="dz-title">Drag &amp; drop your file here</p>
+          <p class="muted">PDF, DOCX or TXT · up to 25 MB</p>
+          <button class="btn primary big" id="browseBtn" type="button">Browse files</button>
+        </div>
+        <div class="dz-busy hidden">
+          <div class="spinner big" aria-hidden="true"></div>
+          <p class="dz-title" id="uploadStatus">Uploading…</p>
+          <div class="bar"><div class="bar-fill" id="uploadBar"></div></div>
+        </div>
+      </div>
+
+      <div id="homeError" class="alert hidden" role="alert">
+        <div class="alert-body"><strong>Couldn't open that file</strong><p id="homeErrorMsg"></p></div>
+        <button class="btn" id="homeRetryBtn">Try again</button>
+      </div>
+
+      <div id="recentWrap" class="recent hidden">
+        <h2>Continue listening</h2>
+        <ul id="recentList" class="recent-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ SETUP ============ -->
+    <section id="setupView" class="view hidden">
+      <div class="card setup-card">
+        <div class="doc-summary">
+          <div class="doc-icon" aria-hidden="true">📘</div>
+          <div>
+            <h1 id="setupTitle" class="doc-title">Document</h1>
+            <p class="muted" id="setupStats"></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2><span class="step-num">a</span> Which emotion do you want?</h2>
+          <div id="emotionGrid" class="emotion-grid" role="radiogroup" aria-label="Emotion"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="step-num">b</span> Whose voice?</h2>
+          <div class="voice-filters">
+            <div class="chips" id="accentChips" role="group" aria-label="Filter by accent"></div>
+            <div class="chips" id="genderChips" role="group" aria-label="Filter by gender"></div>
+          </div>
+          <div id="voiceStatus" class="voice-status"></div>
+          <div id="voiceList" class="voice-list" role="radiogroup" aria-label="Voice"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="step-num">c</span> Reading speed <span class="speed-val" id="speedVal">1.00×</span></h2>
+          <input type="range" id="speedRange" min="0.75" max="1.5" step="0.05" value="1" aria-label="Reading speed">
+          <div class="range-labels muted"><span>0.75×</span><span>1×</span><span>1.25×</span><span>1.5×</span></div>
+        </div>
+
+        <div class="setup-actions">
+          <p class="muted small" id="setupChoice"></p>
+          <button class="btn primary big" id="startBtn">▶ Start listening</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYER ============ -->
+    <section id="playerView" class="view hidden">
+      <div class="player-head">
+        <div class="player-title-wrap">
+          <h1 id="playerTitle" class="doc-title">Document</h1>
+          <p class="muted small" id="playerStats"></p>
+        </div>
+        <div class="player-head-actions">
+          <button class="btn" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">🎙 Voice &amp; style</button>
+          <button class="btn" id="downloadBtn">⬇ Download audiobook</button>
+        </div>
+      </div>
+
+      <div id="settingsPanel" class="card settings-panel hidden">
+        <p class="muted small">Changes apply from the next paragraph.</p>
+        <div class="settings-grid">
+          <label>Emotion
+            <select id="pEmotion"></select>
+          </label>
+          <label>Voice
+            <select id="pVoice"></select>
+          </label>
+          <label>Speed <span id="pSpeedVal">1.00×</span>
+            <input type="range" id="pSpeed" min="0.75" max="1.5" step="0.05" value="1">
+          </label>
+        </div>
+      </div>
+
+      <div id="downloadPanel" class="card download-panel hidden" role="status">
+        <div class="dl-row">
+          <div class="spinner" id="dlSpinner" aria-hidden="true"></div>
+          <div class="dl-text">
+            <strong id="dlTitle">Preparing audiobook…</strong>
+            <p class="muted small" id="dlDetail"></p>
+          </div>
+          <button class="btn hidden" id="dlRetryBtn">Retry</button>
+          <button class="icon-btn" id="dlCloseBtn" aria-label="Hide">✕</button>
+        </div>
+        <div class="bar"><div class="bar-fill" id="dlBar"></div></div>
+      </div>
+
+      <div id="chunkList" class="chunk-list" aria-label="Document text"></div>
+    </section>
+  </main>
+
+  <!-- sticky player bar -->
+  <div id="playerBar" class="player-bar hidden">
+    <div id="playError" class="alert compact hidden" role="alert">
+      <div class="alert-body"><p id="playErrorMsg"></p></div>
+      <button class="btn" id="playRetryBtn">Retry</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress" id="progress" role="slider" aria-label="Position in document" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta small">
+        <span id="chunkCounter">Paragraph 1 of 1</span>
+        <span id="timeLeft">—</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ctrl" id="prevBtn" aria-label="Previous paragraph (Left arrow)" title="Previous (←)">⏮</button>
+      <button class="ctrl play" id="playBtn" aria-label="Play (Space)" title="Play / pause (Space)">
+        <span class="play-icon" aria-hidden="true">▶</span>
+        <span class="spinner hidden" aria-hidden="true"></span>
+      </button>
+      <button class="ctrl" id="nextBtn" aria-label="Next paragraph (Right arrow)" title="Next (→)">⏭</button>
+    </div>
+    <p class="kbd-hint muted small hide-sm">Space play/pause · ← → previous/next · click any paragraph to jump</p>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
