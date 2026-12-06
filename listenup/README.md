@@ -33,6 +33,15 @@ Drop in a case study, pick a voice and a mood, and listen. It's free: no paid AP
 
 ---
 
+## Quick start (after Python is installed)
+
+- **Windows:** double-click **`Start ListenUp (Windows).bat`** in the `listenup` folder.
+- **Mac:** double-click **`Start ListenUp (Mac).command`**. The first time, right-click it → **Open** → **Open**,
+  because macOS blocks downloaded scripts by default.
+
+The first run installs the requirements automatically; after that it starts in a few seconds and opens
+your browser. Keep the window open while listening. The manual steps are below.
+
 ## Setup on Windows
 
 1. **Install Python 3.10 or newer** from <https://www.python.org/downloads/windows/>.
